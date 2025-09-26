@@ -1,0 +1,26 @@
+name: Node App Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-node:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login no DockerHub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build e Push Node App
+        uses: docker/build-push-action@v5
+        with:
+          context: ./node-app
+          push: true
+          tags: mariannaluna/node-app:1.0

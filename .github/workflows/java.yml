@@ -1,14 +1,14 @@
-name: Exemplo 1 - SHA e Branch
+name: Java App Build
 
 on:
   push:
     branches:
       - main
-      - develop
 
 jobs:
-  build:
+  build-java:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -18,11 +18,9 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build e Push
+      - name: Build e Push Java App
         uses: docker/build-push-action@v5
         with:
-          context: .
+          context: ./java-app
           push: true
-          tags: |
-            seuusuario/imagem-ex1:${{ github.ref_name }}
-            seuusuario/imagem-ex1:sha-${{ github.sha }}
+          tags: mariannaluna/java-app:1.0

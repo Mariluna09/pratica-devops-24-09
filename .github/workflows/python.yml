@@ -1,12 +1,14 @@
-name: Exemplo 2 - Releases SemVer
+name: Python App Build
 
 on:
-  release:
-    types: [published]
+  push:
+    branches:
+      - main
 
 jobs:
-  build:
+  build-python:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -16,11 +18,9 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build e Push com versão
+      - name: Build e Push Python App
         uses: docker/build-push-action@v5
         with:
-          context: .
+          context: ./python-app
           push: true
-          tags: |
-            seuusuario/imagem-ex2:latest
-            seuusuario/imagem-ex2:${{ github.ref_name }}
+          tags: mariannaluna/python-app:1.0
